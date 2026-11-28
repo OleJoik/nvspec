@@ -10,7 +10,7 @@
 - [ ] Document the minimum supported Neovim version.
 - [x] Add a license.
 - [x] Add a `.gitignore` for Python and other generated files.
-- [ ] Add CI that runs the Python unittest suite.
+- [x] Add CI that runs the Python unittest suite.
 - [ ] Confirm `bin/nvspec` is executable in Git.
 - [x] Document exit statuses 0, 1, and 2.
 - [ ] Decide versioning and release-tag policy.
