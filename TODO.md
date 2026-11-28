@@ -2,17 +2,17 @@
 
 ## Package and publishing
 
-- [ ] Copy this directory to a standalone Git repository.
+- [x] Copy this directory to a standalone Git repository.
 - [x] Keep `lua/nvspec`, `bin/nvspec`, and tests self-contained.
 - [x] Depend at runtime only on Neovim APIs and the standard shell; require no plugins.
 - [x] Add an initial README with CLI usage and test instructions.
-- [ ] Document Python 3 as a development-only test dependency.
+- [x] Document Python 3 as a development-only test dependency.
 - [ ] Document the minimum supported Neovim version.
-- [ ] Add a license.
-- [ ] Add a `.gitignore` for Python and other generated files.
+- [x] Add a license.
+- [x] Add a `.gitignore` for Python and other generated files.
 - [ ] Add CI that runs the Python unittest suite.
 - [ ] Confirm `bin/nvspec` is executable in Git.
-- [ ] Document exit statuses 0, 1, and 2.
+- [x] Document exit statuses 0, 1, and 2.
 - [ ] Decide versioning and release-tag policy.
 
 ## Native installation
