@@ -5,18 +5,17 @@ Releases are published by OleJoik through the protected GitHub Actions workflow.
 ## Before releasing
 
 - Ensure the intended commit is on `main` and CI passes.
-- Choose a new stable semantic version such as `0.1.0`.
-- Confirm that the corresponding `v0.1.0` tag does not exist.
-- Summarize user-visible changes in the merged pull requests.
+- Add the new stable version as the first section after `Unreleased` in `CHANGELOG.md`.
+- Ensure that version is greater than the latest `vX.Y.Z` tag.
+- Summarize user-visible changes in that changelog section.
 
 ## Publish a release
 
 1. Open **Actions**, select **Release**, and choose **Run workflow**.
-2. Select the `main` branch.
-3. Enter the version without the `v` prefix and start the workflow.
-4. Wait for the read-only validation job and unit tests to pass.
-5. Review and approve the pending deployment to the `release` environment.
-6. Verify the generated `vX.Y.Z` tag, GitHub Release, and release notes.
+2. Select the `main` branch and start the workflow.
+3. Wait while it detects the changelog version and runs the unit tests.
+4. Review and approve the pending deployment to the `release` environment.
+5. Verify the tag, GitHub Release, and notes copied from the changelog.
 
 ## Security
 

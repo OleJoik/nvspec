@@ -4,6 +4,17 @@ All notable changes to nvspec are documented in this file.
 
 ## [Unreleased]
 
+## [0.1.1]
+
+### Changed
+
+- Derive release versions and GitHub Release notes from this changelog.
+- Document the protected maintainer release process.
+
+### Fixed
+
+- Specify the repository explicitly when publishing from the isolated release job.
+
 ## [0.1.0]
 
 ### Added
