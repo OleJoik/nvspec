@@ -1,6 +1,7 @@
 import os
 import re
 import subprocess
+import uuid
 from pathlib import Path
 
 # Only stable major.minor.patch versions are released; prereleases are rejected.
@@ -9,11 +10,17 @@ HEADING = re.compile(r"^## \[([^]]+)\](?: - .*)?$", re.MULTILINE)
 
 # The first heading after Unreleased declares the version to publish.
 changelog = Path("CHANGELOG.md").read_text(encoding="utf-8")
-headings = HEADING.findall(changelog)
-if len(headings) < 2 or headings[0] != "Unreleased":
+sections = list(HEADING.finditer(changelog))
+if len(sections) < 2 or sections[0].group(1) != "Unreleased":
     raise SystemExit("The changelog must start with Unreleased and a release section")
 
-version = headings[1]
+version_section = sections[1]
+version = version_section.group(1)
+notes_end = sections[2].start() if len(sections) > 2 else len(changelog)
+release_notes = changelog[version_section.end():notes_end].strip()
+if not release_notes:
+    raise SystemExit(f"Changelog section {version} must contain release notes")
+
 match = SEMVER.fullmatch(version)
 if match is None:
     raise SystemExit("The first release section must be stable SemVer, such as 0.1.1")
@@ -42,7 +49,9 @@ if latest is not None and current <= latest:
     latest_text = ".".join(map(str, latest))
     raise SystemExit(f"Changelog version {version} must be newer than v{latest_text}")
 
-# Expose the version as this step's output for the protected publish job.
+# Expose the version and notes as outputs for the protected publish job.
+delimiter = f"notes_{uuid.uuid4().hex}"
 with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
     output.write(f"version={version}\n")
+    output.write(f"notes<<{delimiter}\n{release_notes}\n{delimiter}\n")
 print(f"Releasing v{version}")

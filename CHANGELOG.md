@@ -4,6 +4,12 @@ All notable changes to nvspec are documented in this file.
 
 ## [Unreleased]
 
+## [0.1.2]
+
+### Changed
+
+- Prepare release notes in the readable Python helper instead of parsing them with shell tools in the publish job.
+
 ## [0.1.1]
 
 ### Changed
