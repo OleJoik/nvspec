@@ -60,6 +60,9 @@ function M.run()
     local passed, failed, failed_names = 0, 0, {}
     for _, test in ipairs(pending_tests) do
         local ok, err = xpcall(test.run, tostring)
+        if not ok and err == "Keyboard interrupt" then
+            error(err, 0)
+        end
         if ok then
             passed = passed + 1
             write_line(paint(ANSI_GREEN, "PASS" .. " " .. test.name))
