@@ -4,6 +4,12 @@ All notable changes to nvspec are documented in this file.
 
 ## [Unreleased]
 
+## [0.1.3]
+
+### Changed
+
+- React to C-c when running long tests
+
 ## [0.1.2]
 
 ### Changed
