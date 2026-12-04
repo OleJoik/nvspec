@@ -4,6 +4,12 @@ All notable changes to nvspec are documented in this file.
 
 ## [Unreleased]
 
+## [0.1.4]
+
+### Fixed
+
+- Force-stop the Neovim child process when the nvspec launcher receives an interrupt or termination signal, even when a test blocks Neovim's event loop.
+
 ## [0.1.3]
 
 ### Changed

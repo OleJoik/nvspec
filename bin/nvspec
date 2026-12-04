@@ -12,5 +12,22 @@ while [ -L "$script" ]; do
 done
 package_root=$(CDPATH= cd -P "$(dirname "$script")/.." && pwd)
 
-exec nvim --headless -u NONE -i NONE --noplugin \
-    -l "$package_root/lua/nvspec/cli.lua" "$@"
+nvim --headless -u NONE -i NONE --noplugin \
+    -l "$package_root/lua/nvspec/cli.lua" "$@" &
+child=$!
+
+cancel() {
+    trap - HUP INT TERM
+    kill -KILL "$child" 2>/dev/null || :
+    wait "$child" 2>/dev/null || :
+    exit "$1"
+}
+trap 'cancel 129' HUP
+trap 'cancel 130' INT
+trap 'cancel 143' TERM
+
+set +e
+wait "$child"
+status=$?
+trap - HUP INT TERM
+exit "$status"
